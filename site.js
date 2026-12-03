@@ -1,4 +1,6 @@
 (function () {
+  var ft=document.querySelector('.fab-top');
+  if (ft) { var upd=function(){ ft.classList.toggle('is-hidden', window.scrollY < 400); }; upd(); window.addEventListener('scroll', upd, {passive:true}); }
   var mq = window.matchMedia('(max-width: 899px)');
   var mobile = mq.matches;
   if (mobile) {
