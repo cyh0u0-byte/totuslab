@@ -60,6 +60,34 @@
     });
   }
 
+
+  // report sample viewer
+  var rOpenBtn = document.querySelector('[data-ropen]');
+  if (rOpenBtn) {
+    var rp = 1;
+    var showR = function (n) {
+      rp = (n + 8) % 9 + 1;
+      document.querySelectorAll('[data-rimg]').forEach(function (img) { img.src = 'report/p' + rp + '.jpg'; });
+      document.querySelectorAll('[data-rn]').forEach(function (el) { el.textContent = rp; });
+      document.querySelectorAll('[data-rgo]').forEach(function (b) { b.style.borderColor = +b.getAttribute('data-rgo') === rp ? '#6FA84A' : 'transparent'; });
+    };
+    var setR = function (on) {
+      document.querySelectorAll('[data-if="rOn"]').forEach(function (el) { el.hidden = !on; });
+      document.documentElement.style.overflow = on ? 'hidden' : '';
+    };
+    document.querySelectorAll('[data-ropen]').forEach(function (b) { b.addEventListener('click', function () { showR(1); setR(true); }); });
+    document.querySelectorAll('[data-rclose]').forEach(function (el) {
+      el.addEventListener('click', function (e) { if (e.target === el || el.tagName === 'BUTTON') setR(false); });
+    });
+    document.querySelectorAll('[data-rprev]').forEach(function (b) { b.addEventListener('click', function () { showR(rp - 1); }); });
+    document.querySelectorAll('[data-rnext]').forEach(function (b) { b.addEventListener('click', function () { showR(rp + 1); }); });
+    document.querySelectorAll('[data-rgo]').forEach(function (b) { b.addEventListener('click', function () { showR(+b.getAttribute('data-rgo')); }); });
+    document.addEventListener('keydown', function (e) {
+      if (document.querySelector('[data-if="rOn"]:not([hidden])') == null) return;
+      if (e.key === 'Escape') setR(false); else if (e.key === 'ArrowLeft') showR(rp - 1); else if (e.key === 'ArrowRight') showR(rp + 1);
+    });
+  }
+
   if (mobile || !window.matchMedia('(pointer: fine)').matches) return;
 
   // cursor follower
