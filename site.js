@@ -14,12 +14,70 @@
   mq.addEventListener('change', function (e) { if (e.matches !== startMobile) location.reload(); });
 
 
-  // sticky header: compact on scroll
-  var stickD = document.querySelector('.stick-d');
-  if (stickD) {
-    var onS = function () { stickD.classList.toggle('is-scrolled', window.scrollY > 10); };
-    onS(); window.addEventListener('scroll', onS, { passive: true });
-  }
+
+  // keep scrolling at the bottom → go to the next menu page
+  (function () {
+    var order = [['index', '홈'], ['geo', 'GEO'], ['blog', '블로그'], ['contact', '컨택트']];
+    var name = (location.pathname.split('/').pop() || 'index').replace(/\.html$/, '') || 'index';
+    var idx = -1;
+    order.forEach(function (o, i) { if (o[0] === name) idx = i; });
+    if (idx < 0 || idx >= order.length - 1) return;
+    var next = order[idx + 1];
+    var st = document.createElement('style');
+    st.textContent = '.np{display:block;margin:0;padding:40px 72px 64px;text-align:center;color:#1A1A1A;text-decoration:none!important;border-top:1px solid #E5E5E5;background:#ffffff}' +
+      '.np:hover{text-decoration:none!important}' +
+      '.np-k{display:block;font-family:Outfit,sans-serif;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#6B6B6B}' +
+      '.np-t{display:block;margin-top:10px;font-size:26px;font-weight:300;letter-spacing:-.01em}' +
+      '.np-t b{font-weight:500}' +
+      '.np-h{display:block;margin-top:8px;font-size:13px;color:#6B6B6B}' +
+      '.np-bar{display:block;width:160px;height:2px;margin:18px auto 0;background:#E5E5E5;border-radius:2px;overflow:hidden}' +
+      '.np-bar i{display:block;height:100%;width:0;background:#6FA84A;transition:width .12s linear}' +
+      'body.np-go{opacity:0;transition:opacity .25s ease}';
+    document.head.appendChild(st);
+    var el = document.createElement('a');
+    el.className = 'np';
+    el.href = next[0] + '.html';
+    el.innerHTML = '<span class="np-k">Next</span><span class="np-t"><b>' + next[1] + '</b> 페이지로 이어집니다</span>' +
+      '<span class="np-h">계속 내리면 넘어가요</span><span class="np-bar"><i></i></span>';
+    var host = document.getElementById('top') || document.body;
+    host.appendChild(el);
+    var bar = el.querySelector('.np-bar i');
+    var acc = 0, gone = false, idle;
+    var NEED = 700, PULL = 170;
+    var atBottom = function () {
+      return window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+    };
+    var locked = function () { return document.documentElement.style.overflow === 'hidden'; };
+    var setP = function (p) { bar.style.width = Math.max(0, Math.min(1, p)) * 100 + '%'; };
+    var go = function () {
+      if (gone) return; gone = true; setP(1);
+      document.body.classList.add('np-go');
+      setTimeout(function () { location.href = el.href; }, 260);
+    };
+    var reset = function () { acc = 0; setP(0); };
+    window.addEventListener('wheel', function (e) {
+      if (gone || locked()) return;
+      if (e.deltaY > 0 && atBottom()) {
+        acc += Math.min(e.deltaY, 120);
+        setP(acc / NEED);
+        if (acc >= NEED) go();
+        clearTimeout(idle); idle = setTimeout(reset, 900);
+      } else if (e.deltaY < 0) { reset(); }
+    }, { passive: true });
+    var y0 = null, pull = 0;
+    window.addEventListener('touchstart', function (e) { y0 = atBottom() ? e.touches[0].clientY : null; pull = 0; }, { passive: true });
+    window.addEventListener('touchmove', function (e) {
+      if (gone || locked()) return;
+      if (y0 === null) { if (atBottom()) y0 = e.touches[0].clientY; return; }
+      pull = y0 - e.touches[0].clientY;
+      setP(pull / PULL);
+    }, { passive: true });
+    window.addEventListener('touchend', function () {
+      if (y0 !== null && pull >= PULL) go(); else reset();
+      y0 = null; pull = 0;
+    }, { passive: true });
+    window.addEventListener('pageshow', function (e) { if (e.persisted) { gone = false; document.body.classList.remove('np-go'); reset(); } });
+  })();
 
   // GEO steps: start highlight when the list scrolls into view
   var gFirst = document.querySelector('.gstep');
