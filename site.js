@@ -13,6 +13,26 @@
   var startMobile = mobile;
   mq.addEventListener('change', function (e) { if (e.matches !== startMobile) location.reload(); });
 
+
+  // sticky header: compact on scroll
+  var stickD = document.querySelector('.stick-d');
+  if (stickD) {
+    var onS = function () { stickD.classList.toggle('is-scrolled', window.scrollY > 10); };
+    onS(); window.addEventListener('scroll', onS, { passive: true });
+  }
+
+  // GEO steps: start highlight when the list scrolls into view
+  var gFirst = document.querySelector('.gstep');
+  if (gFirst) {
+    var gList = gFirst.parentElement;
+    if ('IntersectionObserver' in window) {
+      var gio = new IntersectionObserver(function (ents) {
+        ents.forEach(function (en) { if (en.isIntersecting) { gList.classList.add('gs-run'); gio.disconnect(); } });
+      }, { threshold: 0.25 });
+      gio.observe(gList);
+    } else { gList.classList.add('gs-run'); }
+  }
+
   // back to top
   document.querySelectorAll('a[href="#"][aria-label="맨 위로"]').forEach(function (a) {
     a.addEventListener('click', function (e) { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
