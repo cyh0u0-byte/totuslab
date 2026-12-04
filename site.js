@@ -55,8 +55,49 @@
   });
   var send = document.querySelector('[data-send]');
   if (send) {
+    var form = send.closest('form');
+    var keys = ['hospital', 'region', 'dept', 'focus', 'website', 'compare', 'manager', 'contact'];
+    var need = { hospital: 1, region: 1, dept: 1, focus: 1, website: 1, manager: 1, contact: 1 };
+    var label = send.textContent;
+    var showBox = function (name, on) {
+      document.querySelectorAll('[data-if="' + name + '"]').forEach(function (el) { el.hidden = !on; });
+    };
+    var fail = function (msg) {
+      document.querySelectorAll('[data-err-msg]').forEach(function (el) { el.textContent = msg; });
+      showBox('sendErr', true);
+    };
     send.addEventListener('click', function () {
-      document.querySelectorAll('[data-if="sent"]').forEach(function (el) { el.hidden = false; });
+      if (send.disabled) return;
+      showBox('sendErr', false);
+      var data = {}, missing = null;
+      keys.forEach(function (k, i) {
+        var el = document.getElementById('f' + (i + 1));
+        var v = el ? el.value.trim() : '';
+        data[k] = v;
+        if (el) el.style.borderColor = need[k] && !v ? '#C8553D' : '#DADADA';
+        if (need[k] && !v && !missing) missing = el;
+      });
+      var agree = form.querySelector('input[type="checkbox"]');
+      if (missing) { fail('* 표시된 항목을 모두 입력해 주세요.'); missing.focus(); return; }
+      if (!agree || !agree.checked) { fail('개인정보 수집·이용에 동의해 주세요.'); return; }
+      var hp = form.querySelector('input[name="hp"]');
+      data.hp = hp ? hp.value : '';
+      data.consent = true;
+      send.disabled = true;
+      send.textContent = '보내는 중…';
+      fetch('/api/apply', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+        .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
+        .then(function (res) {
+          if (!res || !res.ok) throw new Error('fail');
+          form.querySelectorAll('input').forEach(function (el) { el.disabled = true; });
+          send.textContent = '신청 완료';
+          showBox('sent', true);
+        })
+        .catch(function () {
+          send.disabled = false;
+          send.textContent = label;
+          fail('신청을 보내지 못했어요. 잠시 후 다시 시도하시거나 카카오톡 오픈채팅으로 문의해 주세요.');
+        });
     });
   }
 
