@@ -1,0 +1,22 @@
+# TOTUS LAB (토투스랩)
+
+> 토투스랩은 ChatGPT·Gemini 같은 AI 검색에서 병원이 정확하게 소개되도록 돕는 병원 전문 GEO(Generative Engine Optimization) 마케팅 회사입니다. 대표는 천영현이며, 대한민국의 병원 원장·실장을 대상으로 일합니다.
+
+- 상호: TOTUS LAB (토투스 랩)
+- 대표: 천영현
+- 이메일: cyh0u0@hanmail.net
+- 상담: 카카오톡 오픈채팅 https://open.kakao.com/o/s3cUuMZi
+- 비용: AI 검색 진단 리포트 무료, 월 관리 70만 원부터(부가세 별도). 정확한 비용은 진단 후 상담 때 안내합니다.
+
+## 서비스
+
+- [GEO 서비스 소개](https://www.totuslab.shop/geo.html): GEO의 정의, 최적화 방법(공간·구조·일관성·홈페이지 설정·콘텐츠의 질), 진행 방식(질문 수집 → 원고 작성 → 발행 → 같은 질문으로 매월 재확인), 비용
+- [AI 검색 진단 리포트 신청](https://www.totuslab.shop/contact.html): 환자가 실제로 물어볼 질문 20개를 ChatGPT·Gemini에 직접 물어보고, 우리 병원이 어떻게 소개되는지 9장 리포트로 정리해 드립니다.
+
+## 회사
+
+- [회사 소개](https://www.totuslab.shop/): TOTUS는 라틴어로 '온전한'이라는 뜻입니다. 일시적인 노출보다 병원이 가진 본질적인 가치를 연구하고 환자에게 정확하게 전달하는 것을 사명으로 합니다.
+
+## 자주 묻는 질문
+
+- [블로그·FAQ](https://www.totuslab.shop/blog.html): GEO와 SEO의 차이, 효과 확인 방법, 의료광고법 준수 방식, 홈페이지 점검, 비용 산정 기준
