@@ -1,4 +1,4 @@
-// 무료 진단 리포트 신청 접수: 텔레그램 알림 + 구글 시트 기록
+// 무료 진단 리포트 신청 접수: 수파베이스 저장(관리자 페이지) + 텔레그램 알림 + 구글 시트 백업
 // 필요한 환경변수(Vercel → Settings → Environment Variables):
 //   TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, SHEET_WEBHOOK_URL, SHEET_SECRET
 
@@ -24,6 +24,22 @@ async function toTelegram(d) {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ chat_id: chat, text: lines.join('\n'), disable_web_page_preview: true })
   });
+  return r.ok;
+}
+
+async function toSupabase(d) {
+  const { SUPABASE_URL, SUPABASE_ANON_KEY } = require('./_lib');
+  const r = await fetch(`${SUPABASE_URL}/rest/v1/inquiries`, {
+    method: 'POST',
+    headers: {
+      apikey: SUPABASE_ANON_KEY,
+      Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+      'Content-Type': 'application/json',
+      Prefer: 'return=minimal'
+    },
+    body: JSON.stringify({ ...d, source: 'homepage' })
+  });
+  if (!r.ok) console.error('apply: supabase', r.status, await r.text());
   return r.ok;
 }
 
@@ -58,7 +74,7 @@ module.exports = async (req, res) => {
     return res.status(400).json({ ok: false, error: 'invalid' });
   }
 
-  const results = await Promise.allSettled([toTelegram(d), toSheet(d)]);
+  const results = await Promise.allSettled([toSupabase(d), toTelegram(d), toSheet(d)]);
   const ok = results.some((r) => r.status === 'fulfilled' && r.value === true);
   if (!ok) console.error('apply: delivery failed', results.map((r) => r.status === 'fulfilled' ? r.value : String(r.reason)));
   return res.status(ok ? 200 : 502).json({ ok });

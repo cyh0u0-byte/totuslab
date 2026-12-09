@@ -1,11 +1,13 @@
 User-agent: *
 Allow: /
 Disallow: /api/
+Disallow: /admin/
 
 # 네이버 검색
 User-agent: Yeti
 Allow: /
 Disallow: /api/
+Disallow: /admin/
 
 # AI 검색·답변 크롤러 (GEO)
 User-agent: OAI-SearchBot
