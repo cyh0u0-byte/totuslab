@@ -1,9 +1,13 @@
 {
   "name": "totuslab",
   "private": true,
-  "engines": { "node": "22.x" },
+  "engines": {
+    "node": "22.x"
+  },
   "dependencies": {
+    "@resvg/resvg-js": "^2.6.2",
     "cheerio": "1.0.0",
-    "sanitize-html": "2.13.1"
+    "sanitize-html": "2.13.1",
+    "satori": "^0.12.2"
   }
 }

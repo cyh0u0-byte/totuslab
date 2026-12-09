@@ -1,11 +1,13 @@
 User-agent: *
 Allow: /
+Allow: /api/thumb
 Disallow: /api/
 Disallow: /admin/
 
 # 네이버 검색
 User-agent: Yeti
 Allow: /
+Allow: /api/thumb
 Disallow: /api/
 Disallow: /admin/
 

@@ -1,17 +1,56 @@
 {
-  "regions": ["icn1"],
+  "regions": [
+    "icn1"
+  ],
   "functions": {
-    "api/blog.js": { "includeFiles": "blog.html" },
-    "api/post.js": { "includeFiles": "blog.html" }
+    "api/blog.js": {
+      "includeFiles": "blog.html"
+    },
+    "api/post.js": {
+      "includeFiles": "blog.html"
+    },
+    "api/thumb.js": {
+      "includeFiles": "fonts/**"
+    }
   },
   "routes": [
-    { "src": "/blog\\.html", "dest": "/api/blog" },
-    { "src": "/blog/?", "dest": "/api/blog" },
-    { "src": "/blog/(?<slug>[A-Za-z0-9-]+)/?", "dest": "/api/post?slug=$slug" },
-    { "src": "/sitemap\\.xml", "dest": "/api/sitemap" },
-    { "src": "/rss\\.xml", "dest": "/api/rss" },
-    { "src": "/admin", "status": 308, "headers": { "Location": "/admin/" } },
-    { "src": "/admin/.*", "headers": { "X-Robots-Tag": "noindex, nofollow", "Cache-Control": "no-store" }, "continue": true },
-    { "handle": "filesystem" }
+    {
+      "src": "/blog\\.html",
+      "dest": "/api/blog"
+    },
+    {
+      "src": "/blog/?",
+      "dest": "/api/blog"
+    },
+    {
+      "src": "/blog/(?<slug>[A-Za-z0-9-]+)/?",
+      "dest": "/api/post?slug=$slug"
+    },
+    {
+      "src": "/sitemap\\.xml",
+      "dest": "/api/sitemap"
+    },
+    {
+      "src": "/rss\\.xml",
+      "dest": "/api/rss"
+    },
+    {
+      "src": "/admin",
+      "status": 308,
+      "headers": {
+        "Location": "/admin/"
+      }
+    },
+    {
+      "src": "/admin/.*",
+      "headers": {
+        "X-Robots-Tag": "noindex, nofollow",
+        "Cache-Control": "no-store"
+      },
+      "continue": true
+    },
+    {
+      "handle": "filesystem"
+    }
   ]
 }
