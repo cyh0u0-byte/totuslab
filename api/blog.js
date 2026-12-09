@@ -10,7 +10,7 @@ function card(p) {
     `<p style="margin: 20px 0 0; display: flex; align-items: center; gap: 8px; font-family: Outfit, sans-serif; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #4F7F32"><span style="width: 6px; height: 6px; border-radius: 50%; background: #6FA84A" aria-hidden="true"></span>${esc(CATEGORIES[p.category] || '')}</p>` +
     `<h3 style="margin: 10px 0 0; font-size: 21px; line-height: 1.5; font-weight: 500">${esc(p.title)}</h3>` +
     (p.excerpt ? `<p style="margin: 8px 0 0; font-size: 15px; line-height: 1.7; color: #6B6B6B; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">${esc(p.excerpt)}</p>` : '') +
-    `<p style="margin: 12px 0 0; font-size: 13px; color: #6B6B6B"><time datetime="${esc(p.published_at)}">${fmtDate(p.published_at)}</time></p></a>`;
+    `<p style="margin: 12px 0 0; font-size: 13px; color: #6B6B6B">${esc(p.author || '천영현')} · <time datetime="${esc(p.published_at)}">${fmtDate(p.published_at)}</time></p></a>`;
 }
 
 const EMPTY = '<p data-empty style="grid-column: 1 / -1; margin: 0; padding: 64px 0; text-align: center; font-size: 15px; color: #6B6B6B">첫 칼럼을 준비하고 있어요.</p>';

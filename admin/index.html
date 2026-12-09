@@ -349,7 +349,7 @@ function suggestSlug(title) {
 }
 
 async function editor(id) {
-  let p = { title: '', category: 'geo', slug: '', excerpt: '', body_html: '', thumbnail_url: '', thumbnail_alt: '', faq: [], status: 'draft', published_at: null };
+  let p = { title: '', category: 'geo', slug: '', excerpt: '', body_html: '', thumbnail_url: '', thumbnail_alt: '', author: '천영현', faq: [], status: 'draft', published_at: null };
   if (id !== 'new') {
     const { data, error } = await sb.from('posts').select('*').eq('id', id).single();
     if (error) throw error; p = data; if (!Array.isArray(p.faq)) p.faq = [];
@@ -389,6 +389,7 @@ async function editor(id) {
           <div class="thumb" id="th" role="button" tabindex="0" aria-label="썸네일 올리기">${p.thumbnail_url ? `<img src="${esc(p.thumbnail_url)}" alt="">` : '눌러서 썸네일 올리기<br>(자동으로 압축돼요)'}</div>
           ${p.thumbnail_url ? '<button class="btn sm ghost" id="thx" type="button" style="margin-top:8px">썸네일 빼기</button>' : ''}
         </div>
+        <div class="field"><label class="f" for="au">작성자</label><input id="au" class="i" maxlength="50" placeholder="천영현" value="${esc(p.author || '천영현')}"><div class="hint">글 제목 아래 날짜 옆에 '천영현 · 2026.12.09'처럼 표시돼요.</div></div>
         <div class="field"><label class="f" for="alt">썸네일 설명 (대체 텍스트)</label><input id="alt" class="i" maxlength="150" placeholder="예: ChatGPT 답변에 병원이 소개되는 화면" value="${esc(p.thumbnail_alt)}"></div>
         <div class="field"><label class="f" for="ex">요약 <span class="counter" id="exn">${p.excerpt.length}/300</span></label><textarea id="ex" class="i" maxlength="300" rows="3" placeholder="검색 결과·목록에 보이는 설명 (80~150자 추천). 비우면 첫 문단으로 채워요.">${esc(p.excerpt)}</textarea></div>
         <div class="field"><label class="f" for="slug">글 주소</label>
@@ -472,7 +473,7 @@ async function editor(id) {
     return {
       title: title.value.trim(), category: $('#cat').value, slug: slug.value.replace(/^-+|-+$/g, ''),
       excerpt: ($('#ex').value.trim() || firstP).slice(0, 300), body_html: body,
-      thumbnail_url: thumb || null, thumbnail_alt: $('#alt').value.trim(), faq: readFaq().filter((f) => f.q && f.a)
+      thumbnail_url: thumb || null, thumbnail_alt: $('#alt').value.trim(), author: $('#au').value.trim() || '천영현', faq: readFaq().filter((f) => f.q && f.a)
     };
   };
   const check = (d, publishing) => {

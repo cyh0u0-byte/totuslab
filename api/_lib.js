@@ -25,7 +25,7 @@ async function sb(pathAndQuery, init = {}) {
   return t ? JSON.parse(t) : null;
 }
 
-function publishedPosts(fields = 'slug,title,category,excerpt,thumbnail_url,thumbnail_alt,published_at,updated_at', limit = 200) {
+function publishedPosts(fields = 'slug,title,category,excerpt,thumbnail_url,thumbnail_alt,author,published_at,updated_at', limit = 200) {
   return sb(`posts?select=${fields}&status=eq.published&order=published_at.desc&limit=${limit}`);
 }
 

@@ -43,7 +43,7 @@ function article(p, mobile) {
   return `<article style="padding: ${pad}"><div style="max-width: 760px; margin: 0 auto; padding: ${top} 0 ${mobile ? '96px' : '140px'}">
 <p style="margin: 0 0 20px; display: flex; align-items: center; gap: 8px; font-family: Outfit, sans-serif; font-size: 12px; letter-spacing: .14em; text-transform: uppercase"><a href="/blog.html" style="color: #6B6B6B; text-decoration: none">Blog</a><span aria-hidden="true" style="color: #C8C8C8">/</span><span style="display: inline-flex; align-items: center; gap: 8px; color: #4F7F32"><span style="width: 6px; height: 6px; border-radius: 50%; background: #6FA84A" aria-hidden="true"></span>${esc(CATEGORIES[p.category] || '')}</span></p>
 <h1 style="margin: 0; font-size: ${titleSize}; line-height: 1.38; font-weight: 500; letter-spacing: -.02em; color: #1A1A1A">${esc(p.title)}</h1>
-<p style="margin: 20px 0 ${mobile ? '36px' : '48px'}; font-size: 14px; color: #6B6B6B">TOTUS LAB · <time datetime="${esc(p.published_at)}">${fmtDate(p.published_at)}</time></p>
+<p style="margin: 20px 0 ${mobile ? '36px' : '48px'}; font-size: 14px; color: #6B6B6B">${esc(p.author || '천영현')} · <time datetime="${esc(p.published_at)}">${fmtDate(p.published_at)}</time></p>
 ${thumb}
 <div class="post-body">${cleanBody(p.body_html)}</div>
 ${faqHtml(p.faq)}
@@ -90,7 +90,7 @@ function setHead($, p, url) {
     { '@type': 'BlogPosting', '@id': `${url}#article`, headline: p.title, description: desc, image: img,
       datePublished: p.published_at, dateModified: p.updated_at, inLanguage: 'ko-KR', mainEntityOfPage: url,
       articleSection: CATEGORIES[p.category] || undefined,
-      author: { '@id': `${SITE}/#org` }, publisher: { '@id': `${SITE}/#org` } },
+      author: { '@type': 'Person', name: p.author || '천영현', worksFor: { '@id': `${SITE}/#org` } }, publisher: { '@id': `${SITE}/#org` } },
     { '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: '홈', item: `${SITE}/` },
       { '@type': 'ListItem', position: 2, name: '블로그', item: `${SITE}/blog.html` },
