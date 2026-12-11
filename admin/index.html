@@ -144,7 +144,7 @@ const STORAGE_PREFIX = `${SUPABASE_URL}/storage/v1/object/public/blog/`;
 const CHANNELS = [['naver', '네이버 블로그'], ['threads', '스레드'], ['instagram', '인스타그램'], ['tistory', '티스토리']];
 const CATS = { geo: 'GEO', content: '의료 콘텐츠', ad: '의료광고' };
 const ST = { new: '신규', diagnosing: '진단 중', report_sent: '리포트 발송', consulting: '상담', contracted: '계약', hold: '보류' };
-const FIELDS = [['hospital', '병원명'], ['region', '지역'], ['dept', '진료과'], ['focus', '주력 진료·시술'], ['website', '홈페이지'], ['compare', '비교 병원'], ['manager', '담당자'], ['contact', '연락처']];
+const FIELDS = [['hospital', '병원명'], ['region', '지역'], ['dept', '진료과'], ['focus', '주력 진료·시술'], ['website', '홈페이지'], ['compare', '비교 병원'], ['manager', '담당자'], ['contact', '연락처'], ['referral', '알게 된 경로']];
 
 const $ = (s, r = document) => r.querySelector(s);
 const app = $('#app');

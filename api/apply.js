@@ -4,8 +4,9 @@
 
 const FIELDS = {
   hospital: '병원명', region: '지역', dept: '진료과', focus: '주력 진료·시술',
-  website: '홈페이지', compare: '비교 병원', manager: '담당자', contact: '연락처'
+  website: '홈페이지', compare: '비교 병원', manager: '담당자', contact: '연락처', referral: '알게 된 경로'
 };
+const REFERRALS = ['네이버 검색·블로그', '구글 검색', 'ChatGPT·Gemini 등 AI 검색', '스레드', '인스타그램', '크몽', '지인 소개', '기타'];
 const REQUIRED = ['hospital', 'region', 'dept', 'focus', 'website', 'manager', 'contact'];
 
 function clip(v) {
@@ -70,6 +71,7 @@ module.exports = async (req, res) => {
 
   const d = {};
   for (const k of Object.keys(FIELDS)) d[k] = clip(body[k]);
+  if (!REFERRALS.includes(d.referral)) d.referral = '';
   if (REQUIRED.some((k) => !d[k]) || body.consent !== true) {
     return res.status(400).json({ ok: false, error: 'invalid' });
   }

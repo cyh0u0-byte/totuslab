@@ -160,6 +160,8 @@
       if (!agree || !agree.checked) { fail('개인정보 수집·이용에 동의해 주세요.'); return; }
       var hp = form.querySelector('input[name="hp"]');
       data.hp = hp ? hp.value : '';
+      var ref = form.querySelector('[data-ref]');
+      data.referral = ref ? ref.value : '';
       data.consent = true;
       send.disabled = true;
       send.textContent = '보내는 중…';
@@ -167,7 +169,7 @@
         .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
         .then(function (res) {
           if (!res || !res.ok) throw new Error('fail');
-          form.querySelectorAll('input').forEach(function (el) { el.disabled = true; });
+          form.querySelectorAll('input, select').forEach(function (el) { el.disabled = true; });
           send.textContent = '신청 완료';
           showBox('sent', true);
         })
