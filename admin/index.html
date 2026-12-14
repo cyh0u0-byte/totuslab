@@ -398,7 +398,7 @@ async function editor(id) {
         <div class="field"><label class="f" for="cat">카테고리</label><select id="cat" class="i">${Object.entries(CATS).map(([k, t]) => `<option value="${k}" ${p.category === k ? 'selected' : ''}>${t}</option>`).join('')}</select></div>
         <div class="field"><label class="f">썸네일 <span class="counter">1200×630</span></label>
           <div class="thumb" id="th" role="button" tabindex="0" aria-label="썸네일 올리기">${p.thumbnail_url ? `<img src="${esc(p.thumbnail_url)}" alt="">` : '눌러서 썸네일 올리기<br>(자동으로 압축돼요)'}</div>
-          ${p.thumbnail_url ? '<button class="btn sm ghost" id="thx" type="button" style="margin-top:8px">썸네일 빼기</button>' : ''}
+          <div id="thbtns" style="display:flex;gap:8px;margin-top:8px" ${p.thumbnail_url ? '' : 'hidden'}><button class="btn sm ghost" id="thdl" type="button">썸네일 다운로드</button><button class="btn sm ghost" id="thx" type="button">썸네일 빼기</button></div>
         </div>
         <div class="field"><label class="f" for="au">작성자</label><input id="au" class="i" maxlength="50" placeholder="천영현" value="${esc(p.author || '천영현')}"><div class="hint">글 제목 아래 날짜 옆에 '천영현 · 2026.12.09'처럼 표시돼요.</div></div>
         <div class="field"><label class="f" for="alt">썸네일 설명 (대체 텍스트)</label><input id="alt" class="i" maxlength="150" placeholder="예: ChatGPT 답변에 병원이 소개되는 화면" value="${esc(p.thumbnail_alt)}"></div>
@@ -482,11 +482,33 @@ async function editor(id) {
   const th = $('#th');
   const pickThumb = async () => {
     const f = await pickFile(); if (!f) return;
-    try { th.textContent = '올리는 중…'; thumb = await upload(f, 'thumbs'); th.innerHTML = `<img src="${esc(thumb)}" alt="">`; mark(); }
+    try { th.textContent = '올리는 중…'; thumb = await upload(f, 'thumbs'); th.innerHTML = `<img src="${esc(thumb)}" alt="">`; $('#thbtns').hidden = false; mark(); }
     catch (e) { th.textContent = '눌러서 썸네일 올리기'; fail(e); }
   };
   th.onclick = pickThumb; th.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pickThumb(); } };
-  $('#thx')?.addEventListener('click', () => { thumb = ''; th.innerHTML = '눌러서 썸네일 올리기<br>(자동으로 압축돼요)'; $('#thx').remove(); mark(); });
+  $('#thx').addEventListener('click', () => { thumb = ''; th.innerHTML = '눌러서 썸네일 올리기<br>(자동으로 압축돼요)'; $('#thbtns').hidden = true; mark(); });
+  // 썸네일 다운로드: 네이버 블로그 등에 바로 올릴 수 있게 PNG 파일로 저장
+  $('#thdl').addEventListener('click', async () => {
+    if (!thumb) return;
+    const b = $('#thdl'); b.disabled = true; b.textContent = '준비 중…';
+    try {
+      const r = await fetch(thumb, { cache: 'no-store' });
+      if (!r.ok) throw new Error('썸네일을 불러오지 못했어요.');
+      let blob = await r.blob();
+      if (blob.type !== 'image/png') { // webp 등은 PNG로 바꿔서 저장
+        const bmp = await createImageBitmap(blob);
+        const c = document.createElement('canvas'); c.width = bmp.width; c.height = bmp.height;
+        c.getContext('2d').drawImage(bmp, 0, 0);
+        blob = await new Promise((res) => c.toBlob(res, 'image/png'));
+      }
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `${(slug.value || 'totuslab').replace(/^-+|-+$/g, '')}-thumbnail.png`;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    } catch (e) { fail(e); }
+    finally { b.disabled = false; b.textContent = '썸네일 다운로드'; }
+  });
 
   const collect = () => {
     const body = DOMPurify.sanitize(ed.innerHTML, { ALLOWED_TAGS: ALLOWED, ALLOWED_ATTR: ['href', 'src', 'alt'] });

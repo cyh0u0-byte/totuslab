@@ -108,7 +108,7 @@ TOTUS LAB 콘텐츠의 큰 질문은 **"어떻게 병원의 진짜 가치를 필
 | `excerpt` | 핵심 답을 담은 요약 80~150자. 작성자·날짜를 넣지 않음 |
 | `body_html` | 본문 HTML. 허용 태그: `h2 h3 p ul ol li strong a blockquote table thead tbody tr th td br`. **제목(H1)·작성자 줄·FAQ는 넣지 않음**(각각 따로 표시됨). 맨 끝에 `<h2>참고자료</h2><ol><li><a href="URL">문서 이름 (기관)</a></li></ol>` |
 | `faq` | `[{"q": "...", "a": "..."}, ...]` 3개 |
-| `thumbnail_url` | `https://www.totuslab.shop/api/thumb?l1=<1줄>&l2=<2줄>&s=<부제>` (각 값 URL 인코딩). 제목을 두 줄로 나눠 l1(검정)·l2(연두, 핵심 부분)에, 부제는 글이 주는 것 한 줄. 각 줄 18자 안팎(최대 24자), 부제 30자 안팎 |
+| `thumbnail_url` | `https://www.totuslab.shop/api/thumb?l1=<1줄>&l2=<2줄>&s=<부제>` (각 값 URL 인코딩). 제목을 두 줄로 나눠 l1(검정)·l2(연두, 핵심 부분)에, 부제는 글이 주는 것 한 줄. 각 줄 18자 안팎(최대 24자), 부제 30자 안팎. 저장하면 데이터베이스가 이 이미지를 PNG 파일로 저장하고 주소를 그 파일로 자동으로 바꾼다(수파베이스 함수 `save-thumb`) |
 | `thumbnail_alt` | 썸네일 내용을 한 문장으로 (예: "ChatGPT에 우리 병원이 안 나오는 이유 — 원인 5가지와 확인 방법") |
 | `author` | `천영현` |
 | `channels` | `{"naver": "...", "threads": "...", "instagram": "...", "tistory": "..."}` (8장 형식) |
