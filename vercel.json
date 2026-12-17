@@ -11,6 +11,9 @@
     },
     "api/thumb.js": {
       "includeFiles": "fonts/**"
+    },
+    "api/llms.js": {
+      "includeFiles": "llms-base.txt"
     }
   },
   "routes": [
@@ -33,6 +36,10 @@
     {
       "src": "/rss\\.xml",
       "dest": "/api/rss"
+    },
+    {
+      "src": "/llms\\.txt",
+      "dest": "/api/llms"
     },
     {
       "src": "/admin",
